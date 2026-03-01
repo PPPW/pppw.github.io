@@ -1,0 +1,335 @@
+:root {
+  --bg: #020403;
+  --bg-2: #061108;
+  --scan: rgba(22, 53, 25, 0.42);
+  --text: #8dffb4;
+  --text-dim: #54c577;
+  --text-bright: #bcffd2;
+  --accent: #39ff7d;
+  --accent-2: #16d45f;
+  --line: rgba(72, 255, 135, 0.22);
+  --shadow: rgba(0, 255, 102, 0.18);
+  --font-body: "Rajdhani", "Segoe UI", Tahoma, sans-serif;
+  --font-head: "Orbitron", "Bank Gothic", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 18% 14%, rgba(21, 71, 29, 0.4), transparent 45%),
+    radial-gradient(circle at 88% 78%, rgba(8, 49, 23, 0.55), transparent 52%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.12) 0,
+      rgba(0, 0, 0, 0.12) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(155deg, var(--bg) 0%, var(--bg-2) 100%);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  overflow-x: hidden;
+  text-shadow: 0 0 12px rgba(39, 255, 124, 0.16);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+summary,
+[role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpolygon points='2.1,2 7.9,23.8 19.2,15.1' fill='%2339ff7d' stroke='%23051410' stroke-width='0.9'/%3E%3C/svg%3E") 2 2, pointer;
+}
+
+body,
+* {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 26 26'%3E%3Cpolygon points='2.1,2 7.9,23.8 19.2,15.1' fill='%2339ff7d' stroke='%23051410' stroke-width='0.9'/%3E%3C/svg%3E") 2 2, auto;
+}
+
+a {
+  color: var(--text-bright);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ddffe8;
+}
+
+.bg-layer {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.22;
+}
+
+.bg-glow::before,
+.bg-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+}
+
+.bg-glow::before {
+  width: 34vw;
+  height: 34vw;
+  top: -10vw;
+  left: -7vw;
+  background: rgba(48, 255, 125, 0.22);
+  animation: drift 24s ease-in-out infinite alternate;
+}
+
+.bg-glow::after {
+  width: 30vw;
+  height: 30vw;
+  right: -8vw;
+  bottom: -8vw;
+  background: rgba(9, 135, 59, 0.25);
+  animation: drift 30s ease-in-out infinite alternate-reverse;
+}
+
+.bg-noise {
+  opacity: 0.05;
+  background-image:
+    radial-gradient(circle at 16% 22%, #9effbd 0.5px, transparent 0.6px),
+    radial-gradient(circle at 72% 41%, #8dffb4 0.6px, transparent 0.7px),
+    radial-gradient(circle at 48% 78%, #9effbd 0.5px, transparent 0.6px);
+  background-size: 220px 220px;
+}
+
+.site-header,
+.site-footer {
+  width: 100%;
+  margin: 0;
+  padding: 0.85rem clamp(1rem, 3vw, 2.4rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(90deg, rgba(2, 9, 4, 0.84), rgba(5, 20, 10, 0.65), rgba(2, 9, 4, 0.84));
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.site-footer {
+  margin-top: 2rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 0;
+}
+
+.brand {
+  color: var(--accent);
+  font-family: var(--font-head);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.92rem;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.site-nav a {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  font-size: 0.78rem;
+  position: relative;
+}
+
+.site-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.3rem;
+  width: 0;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 14px var(--shadow);
+  transition: width 160ms ease;
+}
+
+.site-nav a:hover {
+  color: var(--text-bright);
+}
+
+.site-nav a:hover::after {
+  width: 100%;
+}
+
+.shell {
+  width: 100%;
+  margin: 0;
+  padding: clamp(1.2rem, 2.6vw, 2.8rem);
+}
+
+.panel,
+.card,
+.timeline-item,
+.page-panel,
+.post-panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  max-width: none;
+}
+
+.hero {
+  min-height: 38vh;
+  padding-top: 2vh;
+}
+
+.kicker,
+.meta {
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0.3rem 0 0.75rem;
+  line-height: 1.15;
+  font-family: var(--font-head);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+h1 {
+  font-size: clamp(2rem, 5.4vw, 4rem);
+}
+
+h2 {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: clamp(1rem, 1.8vw, 1.3rem);
+}
+
+p,
+li {
+  color: var(--text);
+  max-width: 90ch;
+}
+
+.subtitle {
+  color: var(--text-dim);
+}
+
+.cta,
+.back-link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  padding: 0.45rem 0.85rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(12, 61, 31, 0.24), rgba(5, 20, 10, 0.2));
+}
+
+.cta:hover,
+.back-link:hover {
+  color: var(--text-bright);
+  border-color: rgba(113, 255, 164, 0.5);
+  box-shadow: 0 0 20px rgba(57, 255, 125, 0.18);
+}
+
+.section-head {
+  margin-top: 2.4rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(103, 255, 157, 0.2);
+}
+
+.card-grid,
+.timeline {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.4rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.card,
+.timeline-item {
+  padding: 0.85rem 0;
+  border-top: 1px solid rgba(103, 255, 157, 0.22);
+}
+
+.card h3 a,
+.timeline-item h2 a {
+  color: var(--text-bright);
+}
+
+.page-head {
+  margin-bottom: 1rem;
+}
+
+.prose code {
+  border: 1px solid rgba(103, 255, 157, 0.24);
+  background: rgba(23, 66, 36, 0.3);
+  color: #d5ffe2;
+  padding: 0.1rem 0.4rem;
+}
+
+.site-footer p {
+  margin: 0;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(20px, 20px, 0) scale(1.1);
+  }
+}
+
+@media (max-width: 760px) {
+  .shell {
+    padding: 1rem;
+  }
+
+  .site-header,
+  .site-footer {
+    padding: 0.8rem 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-nav {
+    gap: 0.7rem;
+  }
+}

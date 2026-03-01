@@ -1,0 +1,31 @@
+title: Portal
+description: A minimalist futuristic journal.
+url: ""
+baseurl: ""
+permalink: /:categories/:title/
+markdown: kramdown
+timezone: America/North_Carolina
+
+author:
+  name: PEI
+  email: pei.wang.fudan@gmail.com
+
+collections:
+  pages:
+    output: true
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: post
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
