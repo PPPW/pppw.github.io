@@ -6,6 +6,9 @@ permalink: /:categories/:title/
 markdown: kramdown
 timezone: America/North_Carolina
 
+# Build-time theme selector. Supported: starcraft, zen
+theme_name: starcraft
+
 author:
   name: PEI
   email: pei.wang.fudan@gmail.com
