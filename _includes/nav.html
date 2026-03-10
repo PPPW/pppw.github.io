@@ -1,6 +1,7 @@
 <nav class="site-nav" aria-label="Primary">
-  <a href="{{ '/' | relative_url }}">Home</a>
-  <a href="{{ '/blog/' | relative_url }}">Blog</a>
-  <a href="{{ '/about/' | relative_url }}">About</a>
-  <a href="{{ '/contact/' | relative_url }}">Contact</a>
+  {% assign current_path = page.url | replace: 'index.html', '' %}
+  <a href="{{ '/' | relative_url }}"{% if current_path == '/' %} class="is-active" aria-current="page"{% endif %}>Home</a>
+  <a href="{{ '/blog/' | relative_url }}"{% if current_path == '/blog/' %} class="is-active" aria-current="page"{% endif %}>Blog</a>
+  <a href="{{ '/about/' | relative_url }}"{% if current_path == '/about/' %} class="is-active" aria-current="page"{% endif %}>About</a>
+  <a href="{{ '/contact/' | relative_url }}"{% if current_path == '/contact/' %} class="is-active" aria-current="page"{% endif %}>Contact</a>
 </nav>

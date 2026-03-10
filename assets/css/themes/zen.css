@@ -86,6 +86,7 @@ a:hover {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .site-nav {
@@ -107,6 +108,14 @@ a:hover {
 
 .site-nav a:hover {
   color: var(--ink-soft);
+}
+
+.site-nav a.is-active,
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
 }
 
 .shell {
@@ -255,6 +264,133 @@ p {
   max-width: 66ch;
 }
 
+.prose img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  margin: 1.75rem 0;
+}
+
+.prose .mermaid {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.75rem 0;
+  overflow-x: auto;
+}
+
+.prose .mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.prose table {
+  width: 100%;
+  max-width: 100%;
+  margin: 1.75rem 0;
+  border-collapse: collapse;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.prose th,
+.prose td {
+  padding: 0.7rem 0.8rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.prose th {
+  color: var(--ink-soft);
+  font-family: var(--font-head);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.prose tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.highlighter-rouge,
+.prose pre.highlight {
+  margin: 1.75rem 0;
+}
+
+.highlighter-rouge .highlight,
+.prose pre.highlight {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.62);
+  border-radius: 6px;
+}
+
+.highlighter-rouge pre,
+.prose pre.highlight {
+  margin: 0;
+  background: transparent;
+  color: #2a2824;
+  line-height: 1.7;
+}
+
+.highlighter-rouge .c,
+.highlighter-rouge .c1,
+.highlighter-rouge .cm {
+  color: #8a8172;
+  font-style: italic;
+}
+
+.highlighter-rouge .k,
+.highlighter-rouge .kd,
+.highlighter-rouge .kn,
+.highlighter-rouge .kp,
+.highlighter-rouge .kr,
+.highlighter-rouge .nt {
+  color: #7b2f43;
+  font-weight: 600;
+}
+
+.highlighter-rouge .kt,
+.highlighter-rouge .nb,
+.highlighter-rouge .nc {
+  color: #355c8a;
+}
+
+.highlighter-rouge .s,
+.highlighter-rouge .s1,
+.highlighter-rouge .s2,
+.highlighter-rouge .se {
+  color: #8a5a24;
+}
+
+.highlighter-rouge .mi,
+.highlighter-rouge .mf,
+.highlighter-rouge .m {
+  color: #6b4ba1;
+}
+
+.highlighter-rouge .nf,
+.highlighter-rouge .fm {
+  color: #2f5d50;
+}
+
+.highlighter-rouge .na,
+.highlighter-rouge .nv,
+.highlighter-rouge .nx,
+.highlighter-rouge .n {
+  color: #2a2824;
+}
+
+.highlighter-rouge .o,
+.highlighter-rouge .ow {
+  color: #5a5247;
+}
+
 .prose code {
   font-size: 0.92em;
   color: var(--ink-soft);
@@ -262,6 +398,14 @@ p {
   border: 1px solid var(--line);
   padding: 0.08rem 0.36rem;
   border-radius: 3px;
+}
+
+.highlighter-rouge code,
+.prose pre.highlight code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
 }
 
 .site-footer p {

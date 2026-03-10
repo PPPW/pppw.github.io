@@ -4,13 +4,14 @@ url: ""
 baseurl: ""
 permalink: /:categories/:title/
 markdown: kramdown
+highlighter: rouge
 timezone: America/North_Carolina
 
 # Build-time theme selector. Supported: starcraft, zen
-theme_name: starcraft
+theme_name: zen
 
 author:
-  name: PEI
+  name: PPPW
   email: pei.wang.fudan@gmail.com
 
 collections:

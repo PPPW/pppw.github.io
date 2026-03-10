@@ -12,6 +12,7 @@
       {% assign resolved_theme = 'zen' %}
     {% endif %}
     <link rel="stylesheet" href="{{ '/assets/css/themes/' | append: resolved_theme | append: '.css' | relative_url }}" />
+    <script type="module" src="{{ '/assets/js/mermaid-init.mjs' | relative_url }}"></script>
   </head>
   <body>
     <div class="bg-layer bg-grid" aria-hidden="true"></div>
