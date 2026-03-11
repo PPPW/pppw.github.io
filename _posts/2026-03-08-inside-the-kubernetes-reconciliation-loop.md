@@ -5,7 +5,7 @@ subtitle: "A Deep Dive from Reflector to Worker"
 date: 2026-03-08
 categories: [cs, containerization]
 tags: [kubernetes]
-excerpt: "# Inside the Kubernetes Reconciliation Loop: A Deep Dive from Reflector to Worker. Most explanations of Kubernetes..."
+excerpt: "Inside the Kubernetes Reconciliation Loop: A Deep Dive from Reflector to Worker. Most explanations of Kubernetes..."
 author: "PPPW"
 ---
 
@@ -476,7 +476,7 @@ Once the pipeline is understood, the behavior of controllers becomes much easier
 
 Hope this helps.
 
-# Reference:
+# Reference
 - [Kubernetes Documentation/Controllers](https://kubernetes.io/docs/concepts/architecture/controller/)
 - [kubernetes/client-go](https://github.com/kubernetes/client-go/tree/master)
 - [Understanding and Implementing the Reconciliation Loop Pattern](https://oneuptime.com/blog/post/2026-02-09-operator-reconciliation-loop/view)
